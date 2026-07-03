@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MXP — Concept Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,sans-serif;background:#1a1a1e;color:#e5e5e7;overflow:hidden;height:100vh}
+
+.switcher{position:fixed;top:0;left:0;right:0;z-index:200;height:44px;background:#111113;border-bottom:0.5px solid rgba(255,255,255,0.08);display:flex;align-items:center;padding:0 20px;gap:0}
+.sw-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-right:16px;white-space:nowrap}
+.sw-btn{padding:5px 16px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid transparent;background:transparent;color:#666;font-family:'Inter',sans-serif;transition:all .2s;border-radius:6px;white-space:nowrap}
+.sw-btn:hover{color:#aaa;background:rgba(255,255,255,0.04)}
+.sw-btn.active{background:rgba(255,255,255,0.08);color:#e5e5e7;border-color:rgba(255,255,255,0.12)}
+.sw-sep{width:0.5px;height:20px;background:rgba(255,255,255,0.08);margin:0 8px}
+.sw-title{margin-left:auto;font-size:11px;color:#444;letter-spacing:.04em}
+
+.page-nav{position:fixed;top:44px;left:0;right:0;z-index:190;height:36px;background:#111113;border-bottom:0.5px solid rgba(255,255,255,0.06);display:flex;align-items:center;padding:0 20px;gap:4px}
+.pg-btn{padding:4px 12px;font-size:11.5px;font-weight:500;cursor:pointer;border:0.5px solid transparent;background:transparent;color:#555;font-family:'Inter',sans-serif;transition:all .15s;border-radius:5px;white-space:nowrap}
+.pg-btn:hover{color:#aaa}
+.pg-btn.active{color:#e5e5e7;border-color:rgba(255,255,255,0.1)}
+
+.concept{display:none;position:fixed;top:80px;left:0;right:0;bottom:0;overflow:hidden}
+.concept.active{display:flex}
+.page{display:none;width:100%;height:100%}
+.page.active{display:flex}
+
+/* ── C1 styles ── */
+#c1 .shell{display:flex;height:100%;background:#f5f5f7;font-family:'Inter',sans-serif;font-size:13.5px}
+#c1 .rail{width:60px;flex-shrink:0;background:var(--c1-sb,#fff);border-right:0.5px solid rgba(0,0,0,0.08);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:4px;transition:background .3s}
+#c1 .rail-logo{width:30px;height:30px;border-radius:8px;background:var(--c1-acc,#FFB800);display:flex;align-items:center;justify-content:center;color:var(--c1-logo-tx,#3D2B00);font-weight:700;font-size:12px;margin-bottom:12px;transition:background .3s;flex-shrink:0}
+#c1 .ri{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:17px;color:var(--c1-ri,#6b6b72);transition:all .15s;flex-shrink:0}
+#c1 .ri:hover,#c1 .ri.on{background:var(--c1-ri-bg,rgba(255,184,0,.10));color:var(--c1-ri-cl,#7A4E00)}
+#c1 .ri .tip{position:absolute;left:52px;background:#1c1c1e;color:#f0f0f0;font-size:11px;padding:4px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:50}
+#c1 .ri:hover .tip{opacity:1}
+#c1 .badge{position:absolute;top:5px;right:5px;width:14px;height:14px;background:#d97706;border-radius:50%;font-size:8px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+#c1 .rail-sep{width:26px;height:0.5px;background:rgba(0,0,0,0.08);margin:4px 0}
+#c1 .rail-av{width:28px;height:28px;border-radius:50%;margin-top:auto;background:var(--c1-ri-bg,rgba(255,184,0,.10));color:var(--c1-ri-cl,#7A4E00);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#c1 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#c1 .topbar{height:46px;background:#fff;border-bottom:0.5px solid rgba(0,0,0,0.07);display:flex;align-items:center;padding:0 24px;flex-shrink:0;gap:0}
+#c1 .tab{padding:0 14px;height:46px;display:flex;align-items:center;font-size:13px;color:#8a8a91;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .15s}
+#c1 .tab:hover{color:#52525b}
+#c1 .tab.on{color:var(--c1-tab-cl,#7A4E00);border-bottom-color:var(--c1-acc,#FFB800);font-weight:550}
+#c1 .tbadge{background:#d97706;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:5px}
+#c1 .tabs-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+#c1 .srch{position:relative;width:200px}
+#c1 .srch input{width:100%;padding:6px 8px 6px 28px;border:0.5px solid rgba(0,0,0,0.13);border-radius:7px;font-size:12px;background:#f5f5f7;outline:none;color:#18181b;font-family:'Inter',sans-serif;transition:border-color .15s}
+#c1 .srch input:focus{border-color:var(--c1-acc,#FFB800)}
+#c1 .srch-ic{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;color:#b4b4ba}
+#c1 .btn{display:inline-flex;align-items:center;gap:5px;padding:6.5px 13px;border-radius:7px;font-size:12px;font-weight:550;cursor:pointer;border:0.5px solid transparent;font-family:'Inter',sans-serif;transition:all .15s}
+#c1 .btn-p{background:var(--c1-acc,#FFB800);color:var(--c1-logo-tx,#3D2B00)}
+#c1 .btn-p:hover{opacity:.88;transform:translateY(-1px)}
+#c1 .btn-o{background:#fff;color:#52525b;border-color:rgba(0,0,0,0.13)}
+#c1 .btn-o:hover{border-color:var(--c1-acc,#FFB800);color:var(--c1-tab-cl,#7A4E00)}
+#c1 .content{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px}
+#c1 .strip{display:flex;background:#fff;border:0.5px solid rgba(0,0,0,0.07);border-radius:12px;overflow:hidden}
+#c1 .si{flex:1;padding:11px 18px;display:flex;align-items:center;gap:8px;font-size:12px;color:#8a8a91;border-right:0.5px solid rgba(0,0,0,0.07)}
+#c1 .si:last-child{border-right:none}
+#c1 .si b{color:#18181b;font-weight:600}
+#c1 .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+#c1 .hero-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px}
+#c1 .hkpi{background:var(--c1-acc,#FFB800);border-radius:12px;padding:20px;position:relative;overflow:hidden;transition:background .3s}
+#c1 .hkpi::after{content:'';position:absolute;right:-16px;top:-16px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+#c1 .hk-lbl{font-size:11.5px;color:var(--c1-logo-tx,#3D2B00);opacity:.75;margin-bottom:8px;font-weight:500}
+#c1 .hk-val{font-size:34px;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--c1-logo-tx,#3D2B00)}
+#c1 .hk-ft{font-size:11.5px;color:var(--c1-logo-tx,#3D2B00);opacity:.72;margin-top:8px}
+#c1 .kpi{background:#fff;border:0.5px solid rgba(0,0,0,0.07);border-radius:12px;padding:16px 18px;transition:transform .2s,box-shadow .2s}
+#c1 .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+#c1 .kpi-lbl{font-size:11.5px;color:#8a8a91;margin-bottom:8px}
+#c1 .kpi-val{font-size:25px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#c1 .kpi-ft{display:flex;gap:4px;margin-top:6px;font-size:11px}
+#c1 .up{color:#16a34a;font-weight:600}
+#c1 .dn{color:#dc2626;font-weight:600}
+#c1 .mu{color:#b4b4ba}
+#c1 .g2{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}
+#c1 .panel{background:#fff;border:0.5px solid rgba(0,0,0,0.07);border-radius:12px;overflow:hidden}
+#c1 .ph{padding:12px 18px;border-bottom:0.5px solid rgba(0,0,0,0.07);display:flex;align-items:center}
+#c1 .ptt{font-size:13px;font-weight:600;flex:1}
+#c1 .plk{font-size:11.5px;color:var(--c1-tab-cl,#7A4E00);font-weight:550;cursor:pointer}
+#c1 table{width:100%;border-collapse:collapse}
+#c1 thead th{text-align:left;padding:7px 18px;font-size:10px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:#b4b4ba;border-bottom:0.5px solid rgba(0,0,0,.04);background:rgba(0,0,0,.012)}
+#c1 tbody td{padding:10px 18px;font-size:13px;color:#52525b;border-bottom:0.5px solid rgba(0,0,0,.03)}
+#c1 tbody tr:last-child td{border-bottom:none}
+#c1 tbody tr{cursor:pointer;transition:background .1s}
+#c1 tbody tr:hover td{background:rgba(0,0,0,.012)}
+#c1 .rn{font-weight:550;color:#18181b}
+#c1 .pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
+#c1 .pd{width:5px;height:5px;border-radius:50%}
+#c1 .pl{background:#dcfce7;color:#15803d}
+#c1 .pl .pd{background:#16a34a}
+#c1 .pp{background:#fef9c3;color:#92400e}
+#c1 .pp .pd{background:#d97706}
+#c1 .pr2{background:#fee2e2;color:#991b1b}
+#c1 .pr2 .pd{background:#dc2626}
+#c1 .ptr{background:var(--c1-ri-bg,rgba(255,184,0,.10));color:var(--c1-ri-cl,#7A4E00)}
+#c1 .ptr .pd{background:var(--c1-acc,#FFB800)}
+#c1 .rc{display:flex;flex-direction:column;gap:12px}
+#c1 .ar{display:flex;gap:10px;padding:10px 18px;border-bottom:0.5px solid rgba(0,0,0,.03);cursor:pointer;transition:background .12s}
+#c1 .ar:last-child{border-bottom:none}
+#c1 .ar:hover{background:rgba(0,0,0,.012)}
+#c1 .ai{width:26px;height:26px;border-radius:7px;background:#fef9c3;color:#92400e;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+#c1 .an{font-size:12px;font-weight:550;color:#18181b}
+#c1 .am{font-size:10.5px;color:#b4b4ba;margin-top:1px}
+#c1 .acr{display:flex;gap:10px;padding:8px 18px}
+#c1 .acl{display:flex;flex-direction:column;align-items:center;padding-top:3px}
+#c1 .acp{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+#c1 .acrl{width:1px;flex:1;background:rgba(0,0,0,.06);margin-top:3px;min-height:10px}
+#c1 .acr:last-child .acrl{display:none}
+#c1 .act{font-size:11.5px;color:#52525b}
+#c1 .act b{color:#18181b;font-weight:600}
+#c1 .acm{font-size:10.5px;color:#b4b4ba;margin-top:1px}
+#c1.sb-filled .rail{background:var(--c1-acc,#FFB800);border-right-color:transparent}
+#c1.sb-filled .rail-logo{background:rgba(0,0,0,.15);color:#fff}
+#c1.sb-filled .ri{color:rgba(0,0,0,.45)}
+#c1.sb-filled .ri:hover,#c1.sb-filled .ri.on{background:rgba(0,0,0,.12);color:rgba(0,0,0,.75)}
+#c1.sb-filled .rail-sep{background:rgba(0,0,0,.12)}
+#c1.sb-filled .rail-av{background:rgba(0,0,0,.12);color:rgba(0,0,0,.6)}
+#c1.sb-dark .rail{background:#1e1b2e;border-right-color:#2c2645}
+#c1.sb-dark .rail-logo{background:var(--c1-acc);color:#fff}
+#c1.sb-dark .ri{color:#6b6680}
+#c1.sb-dark .ri:hover,#c1.sb-dark .ri.on{background:var(--c1-ri-bg);color:var(--c1-acc)}
+#c1.sb-dark .rail-sep{background:rgba(255,255,255,.06)}
+#c1.sb-dark .rail-av{background:var(--c1-ri-bg);color:var(--c1-acc)}
+
+/* ── C2 styles ── */
+#c2{background:#ECE7DD}
+#c2 .shell{height:100%;display:flex;font-family:'Inter',sans-serif;font-size:13.5px;background:linear-gradient(135deg,#F3EEE6 0%,#ECE7DD 55%,#E7EAF0 100%);position:relative;overflow:hidden}
+#c2 .blob1{position:absolute;top:-80px;left:-80px;width:340px;height:340px;border-radius:50%;background:rgba(255,184,0,.22);filter:blur(60px);pointer-events:none}
+#c2 .blob2{position:absolute;bottom:-100px;right:-100px;width:380px;height:380px;border-radius:50%;background:rgba(83,183,232,.18);filter:blur(70px);pointer-events:none}
+#c2 .blob3{position:absolute;top:40%;right:20%;width:200px;height:200px;border-radius:50%;background:rgba(255,150,80,.1);filter:blur(50px);pointer-events:none}
+#c2 .sidebar{width:220px;flex-shrink:0;padding:16px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.28);border-right:0.5px solid rgba(255,255,255,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:2}
+#c2 .sb-logo{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:12px}
+#c2 .sb-logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#FFB800,#F26530);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#3D2B00}
+#c2 .sb-logo-txt{font-weight:700;font-size:14px;color:#403F44;letter-spacing:-.01em}
+#c2 .sb-section{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A89F94;padding:8px 10px 4px;margin-top:6px}
+#c2 .sb-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12.5px;color:#5C5650;transition:all .15s;position:relative}
+#c2 .sb-item:hover{background:rgba(255,255,255,.4);color:#403F44}
+#c2 .sb-item.on{background:rgba(255,255,255,.55);color:#403F44;font-weight:500}
+#c2 .sb-item.on::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:0 3px 3px 0;background:#FFB800}
+#c2 .sb-badge{margin-left:auto;background:rgba(255,184,0,.25);color:#7A4E00;font-size:9.5px;font-weight:700;padding:1.5px 6px;border-radius:20px}
+#c2 .sb-icon{font-size:14px;opacity:.7}
+#c2 .sb-av{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:auto;border-radius:8px;background:rgba(255,255,255,.35);cursor:pointer;border:0.5px solid rgba(255,255,255,.5)}
+#c2 .av-circle{width:26px;height:26px;border-radius:50%;background:rgba(255,184,0,.25);color:#7A4E00;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+#c2 .av-name{font-size:11.5px;font-weight:500;color:#403F44}
+#c2 .av-role{font-size:10px;color:#A89F94}
+#c2 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;z-index:2}
+#c2 .topbar{height:48px;display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0;background:rgba(255,255,255,.2);border-bottom:0.5px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#c2 .g2-ttl{font-size:14px;font-weight:600;color:#403F44}
+#c2 .g2-sub{font-size:12px;color:#A89F94;margin-left:4px}
+#c2 .g2-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+#c2 .g2-btn{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:550;cursor:pointer;border:0.5px solid transparent;font-family:'Inter',sans-serif;transition:all .15s}
+#c2 .g2-btn-p{background:rgba(255,184,0,.85);color:#3D2B00;border-color:rgba(255,184,0,.5)}
+#c2 .g2-btn-p:hover{transform:translateY(-1px);background:rgba(255,184,0,1)}
+#c2 .g2-btn-o{background:rgba(255,255,255,.45);color:#403F44;border-color:rgba(255,255,255,.7)}
+#c2 .g2-btn-o:hover{background:rgba(255,255,255,.7)}
+#c2 .content{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px}
+#c2 .glass-card{background:rgba(255,255,255,.35);border-radius:16px;border:0.5px solid rgba(255,255,255,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;transition:transform .2s,background .2s}
+#c2 .glass-card:hover{background:rgba(255,255,255,.45);transform:translateY(-1px)}
+#c2 .glass-header{padding:12px 18px;border-bottom:0.5px solid rgba(255,255,255,.4);display:flex;align-items:center}
+#c2 .g-ptt{font-size:13px;font-weight:600;color:#403F44;flex:1}
+#c2 .g-plk{font-size:11.5px;color:#B87800;font-weight:550;cursor:pointer}
+#c2 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#c2 .g-kpi{background:rgba(255,255,255,.4);border-radius:12px;padding:16px 18px;border:0.5px solid rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .2s,background .2s}
+#c2 .g-kpi:hover{transform:translateY(-2px);background:rgba(255,255,255,.6)}
+#c2 .g-kpi.hero-kpi{background:rgba(255,184,0,.7);border-color:rgba(255,184,0,.5)}
+#c2 .g-kpi-lbl{font-size:11px;color:#7A6A55;margin-bottom:8px;font-weight:500}
+#c2 .g-kpi.hero-kpi .g-kpi-lbl{color:#5C4A2A}
+#c2 .g-kpi-val{font-size:28px;font-weight:700;letter-spacing:-.02em;color:#403F44;font-variant-numeric:tabular-nums}
+#c2 .g-kpi.hero-kpi .g-kpi-val{color:#3D2B00}
+#c2 .g-kpi-ft{font-size:11px;color:#A89F94;margin-top:6px}
+#c2 .g-row{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
+#c2 table{width:100%;border-collapse:collapse}
+#c2 thead th{text-align:left;padding:7px 18px;font-size:10px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:#A89F94;border-bottom:0.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12)}
+#c2 tbody td{padding:10px 18px;font-size:12.5px;color:#5C5650;border-bottom:0.5px solid rgba(255,255,255,.3)}
+#c2 tbody tr:last-child td{border-bottom:none}
+#c2 tbody tr{cursor:pointer;transition:background .1s}
+#c2 tbody tr:hover td{background:rgba(255,255,255,.2)}
+#c2 .rn{font-weight:550;color:#403F44}
+#c2 .pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
+#c2 .pd{width:5px;height:5px;border-radius:50%}
+#c2 .pl{background:rgba(22,163,74,.15);color:#15803d}
+#c2 .pl .pd{background:#16a34a}
+#c2 .pp{background:rgba(217,119,6,.12);color:#92400e}
+#c2 .pp .pd{background:#d97706}
+#c2 .pr2{background:rgba(220,38,38,.12);color:#991b1b}
+#c2 .pr2 .pd{background:#dc2626}
+#c2 .ptr{background:rgba(255,184,0,.18);color:#7A4E00}
+#c2 .ptr .pd{background:#FFB800}
+#c2 .ar-item{display:flex;gap:10px;padding:10px 18px;border-bottom:0.5px solid rgba(255,255,255,.3);cursor:pointer;transition:background .12s}
+#c2 .ar-item:last-child{border-bottom:none}
+#c2 .ar-item:hover{background:rgba(255,255,255,.2)}
+#c2 .ar-icon{width:26px;height:26px;border-radius:7px;background:rgba(255,184,0,.2);color:#7A4E00;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+#c2 .ar-name{font-size:12px;font-weight:550;color:#403F44}
+#c2 .ar-meta{font-size:10.5px;color:#A89F94;margin-top:1px}
+#c2 .act-item{display:flex;gap:10px;padding:8px 18px}
+#c2 .ac-dot-wrap{display:flex;flex-direction:column;align-items:center;padding-top:3px}
+#c2 .ac-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+#c2 .ac-line{width:1px;flex:1;background:rgba(0,0,0,.08);margin-top:3px;min-height:10px}
+#c2 .act-item:last-child .ac-line{display:none}
+#c2 .ac-txt{font-size:11.5px;color:#5C5650}
+#c2 .ac-txt b{color:#403F44;font-weight:600}
+#c2 .ac-meta{font-size:10.5px;color:#A89F94;margin-top:1px}
+#c2 .status-strip{display:flex;background:rgba(255,255,255,.3);border-radius:10px;border:0.5px solid rgba(255,255,255,.5);overflow:hidden}
+#c2 .status-item{flex:1;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#7A6A55;border-right:0.5px solid rgba(255,255,255,.4)}
+#c2 .status-item:last-child{border-right:none}
+#c2 .status-item b{color:#403F44;font-weight:600}
+
+/* Shared eval/approval */
+.eval-config{width:240px;flex-shrink:0;border-right:0.5px solid rgba(0,0,0,.07);overflow-y:auto;padding:16px}
+#c2 .eval-config{background:rgba(255,255,255,.2);border-right-color:rgba(255,255,255,.3);backdrop-filter:blur(10px)}
+.eval-results{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.e-config-section{margin-bottom:16px}
+.e-config-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b4b4ba;margin-bottom:6px}
+#c2 .e-config-lbl{color:#A89F94}
+.e-config-select{width:100%;padding:6px 8px;border:0.5px solid rgba(0,0,0,.13);border-radius:6px;font-size:12px;background:#f5f5f7;color:#18181b;font-family:'Inter',sans-serif;cursor:pointer}
+#c2 .e-config-select{background:rgba(255,255,255,.35);border-color:rgba(255,255,255,.5);color:#403F44}
+.e-metrics{background:rgba(0,0,0,.02);border-radius:8px;padding:10px;border:0.5px solid rgba(0,0,0,.05)}
+#c2 .e-metrics{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
+.e-metric-row{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px}
+.e-metric-row:last-child{margin-bottom:0}
+.e-metric-lbl{color:#8a8a91}
+#c2 .e-metric-lbl{color:#A89F94}
+.e-metric-val{font-weight:600;color:#18181b}
+#c2 .e-metric-val{color:#403F44}
+.eval-grid{flex:1;overflow-y:auto;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
+.prod-card{background:#fff;border-radius:10px;border:0.5px solid rgba(0,0,0,.07);overflow:hidden;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.prod-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+#c2 .prod-card{background:rgba(255,255,255,.4);border-color:rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+#c2 .prod-card:hover{background:rgba(255,255,255,.6)}
+.prod-img{width:100%;aspect-ratio:1;background:#f5f5f7;display:flex;align-items:center;justify-content:center;font-size:24px}
+#c2 .prod-img{background:rgba(255,255,255,.3)}
+.prod-name{padding:8px 10px 4px;font-size:11.5px;font-weight:550;color:#18181b}
+#c2 .prod-name{color:#403F44}
+.prod-meta{padding:0 10px 8px;font-size:10.5px;color:#8a8a91}
+#c2 .prod-meta{color:#A89F94}
+.prod-rank{display:inline-flex;align-items:center;gap:3px;background:rgba(0,0,0,.04);border-radius:4px;padding:1px 5px;font-size:10px;font-weight:600;color:#52525b;float:right;margin-right:-2px;margin-top:-2px}
+.approval-wrap{display:flex;height:100%;overflow:hidden}
+.approval-list{width:280px;flex-shrink:0;overflow-y:auto}
+.approval-detail{flex:1;overflow-y:auto;padding:24px}
+#c1 .approval-list{border-right:0.5px solid rgba(0,0,0,.07);background:#fff}
+#c2 .approval-list{border-right:0.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.2);backdrop-filter:blur(12px)}
+.aq-item{padding:12px 16px;border-bottom:0.5px solid rgba(0,0,0,.05);cursor:pointer;transition:background .12s}
+.aq-item:hover{background:rgba(0,0,0,.02)}
+.aq-item.on{background:rgba(255,184,0,.08)}
+#c2 .aq-item:hover{background:rgba(255,255,255,.25)}
+#c2 .aq-item.on{background:rgba(255,184,0,.12)}
+.aq-title{font-size:12.5px;font-weight:550;color:#18181b;margin-bottom:2px}
+#c2 .aq-title{color:#403F44}
+.aq-meta{font-size:11px;color:#b4b4ba}
+#c2 .aq-meta{color:#A89F94}
+.aq-stat{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:600;margin-top:4px}
+.diff-wrap{display:flex;gap:16px}
+.diff-col{flex:1}
+.diff-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b4b4ba;margin-bottom:8px}
+#c2 .diff-lbl{color:#A89F94}
+.diff-box{border:0.5px solid rgba(0,0,0,.1);border-radius:8px;padding:12px 14px;font-size:12px;color:#52525b;font-family:monospace;line-height:1.6;background:#fafafa}
+#c2 .diff-box{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.4);color:#5C5650}
+.diff-line{display:flex;gap:8px}
+.diff-line.rem{color:#dc2626;background:rgba(220,38,38,.05);border-radius:4px;padding:0 4px}
+.diff-line.add{color:#16a34a;background:rgba(22,163,74,.05);border-radius:4px;padding:0 4px}
+.diff-sym{font-weight:700;width:12px;flex-shrink:0}
+.action-bar{display:flex;gap:8px;margin-top:20px;align-items:center}
+.btn-approve{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .15s;background:#16a34a;color:#fff}
+.btn-approve:hover{background:#15803d;transform:translateY(-1px)}
+.btn-reject{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .15s;background:#dc2626;color:#fff}
+.btn-reject:hover{background:#b91c1c;transform:translateY(-1px)}
+.btn-back{background:transparent;border:0.5px solid rgba(0,0,0,.13);color:#52525b;padding:8px 16px;border-radius:8px;font-size:12.5px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.btn-back:hover{border-color:rgba(0,0,0,.3);color:#18181b}
+#c2 .btn-back{border-color:rgba(255,255,255,.5);color:#5C5650;background:rgba(255,255,255,.3)}
+.feedback-toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#18181b;color:#f0f0f0;padding:10px 20px;border-radius:10px;font-size:13px;z-index:500;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes badge-pop{0%{transform:scale(0.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pulse-dot{animation:pulse 2s ease-in-out infinite}
+.badge-anim{animation:badge-pop .4s ease}
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <span class="sw-label">Concept</span>
+  <button class="sw-btn active" id="sw-c1" onclick="switchConcept('c1')">C1 — Hub &amp; Spoke</button>
+  <button class="sw-btn" id="sw-c2" onclick="switchConcept('c2')">C2 — Glassmorphism</button>
+  <div class="sw-sep"></div>
+  <div id="c1-pal-controls" style="display:flex;align-items:center;gap:4px">
+    <span class="sw-label" style="margin-right:6px">Palette</span>
+    <button class="sw-btn active" id="pal-amber" onclick="setPalette('amber')">Amber</button>
+    <button class="sw-btn" id="pal-purple" onclick="setPalette('purple')">Purple</button>
+    <button class="sw-btn" id="pal-teal" onclick="setPalette('teal')">Teal</button>
+    <div class="sw-sep"></div>
+    <span class="sw-label" style="margin-right:6px">Sidebar</span>
+    <button class="sw-btn active" id="sb-white" onclick="setSidebar('white')">White</button>
+    <button class="sw-btn" id="sb-filled" onclick="setSidebar('filled')">Filled</button>
+  </div>
+  <div class="sw-title">MXP Redesign — Concept Directions &middot; Grid Dynamics 2026</div>
+</div>
+
+<div class="page-nav">
+  <button class="pg-btn active" onclick="setPage('dash')">Dashboard</button>
+  <button class="pg-btn" onclick="setPage('models')">Recommendation models</button>
+  <button class="pg-btn" onclick="setPage('eval')">Rule testing</button>
+  <button class="pg-btn" onclick="setPage('approval')">Approval requests</button>
+</div>
+
+<div class="feedback-toast" id="toast"></div>
+
+<!-- C1 CONCEPT -->
+<div class="concept active" id="c1">
+
+  <!-- C1 DASHBOARD -->
+  <div class="page active" id="c1-dash">
+    <div class="shell" id="c1-shell">
+      <div class="rail">
+        <div class="rail-logo">M</div>
+        <div class="ri on"><span>&#9633;</span><span class="tip">Dashboard</span></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Discovery rules</span></div>
+        <div class="ri"><span>&#9672;</span><span class="tip">Facet management</span></div>
+        <div class="ri"><span>&#9850;</span><span class="tip">Rec. models</span></div>
+        <div class="ri"><span>&#8635;</span><span class="tip">Rule testing</span></div>
+        <div class="ri"><div class="badge pulse-dot">3</div><span>&#10003;</span><span class="tip">Approvals</span></div>
+        <div class="rail-sep"></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Settings</span></div>
+        <div class="rail-av">JD</div>
+      </div>
+      <div class="main">
+        <nav class="topbar">
+          <div class="tab on">Overview</div>
+          <div class="tab">Rules</div>
+          <div class="tab">Analytics</div>
+          <div class="tab">Activity</div>
+          <div class="tabs-r">
+            <div class="srch"><span class="srch-ic">&#9906;</span><input placeholder="Search rules, models&hellip;"></div>
+            <button class="btn btn-o">Alerts</button>
+            <button class="btn btn-p">+ New rule</button>
+          </div>
+        </nav>
+        <div class="content">
+          <div class="strip">
+            <div class="si"><span class="dot pulse-dot" style="background:#16a34a"></span><b>Operational</b> &middot; search</div>
+            <div class="si"><span class="dot" style="background:#16a34a"></span><b>4 of 4</b> models live</div>
+            <div class="si"><span class="dot pulse-dot" style="background:#d97706"></span><b>1</b> model training</div>
+            <div class="si">Synced <b>4 min ago</b> &middot; 2.4M products</div>
+          </div>
+          <div class="hero-row">
+            <div class="hkpi"><div class="hk-lbl">Active rules</div><div class="hk-val">142</div><div class="hk-ft"><b>&#8593; 8</b> this week &middot; 12 pending review</div></div>
+            <div class="kpi"><div class="kpi-lbl">Search conversion</div><div class="kpi-val">3.8%</div><div class="kpi-ft"><span class="up">&#8593; 0.3pp</span><span class="mu"> vs last week</span></div></div>
+            <div class="kpi"><div class="kpi-lbl">Zero-result rate</div><div class="kpi-val">1.2%</div><div class="kpi-ft"><span class="dn">&#8593; 0.1pp</span><span class="mu"> needs review</span></div></div>
+            <div class="kpi"><div class="kpi-lbl">Rec. click-through</div><div class="kpi-val">12.4%</div><div class="kpi-ft"><span class="up">&#8593; 1.1pp</span></div></div>
+          </div>
+          <div class="g2">
+            <div class="panel">
+              <div class="ph"><span class="ptt">Recent rules</span><span class="plk">View all &#8594;</span></div>
+              <table>
+                <thead><tr><th>Rule</th><th>Section</th><th>Status</th><th>Modified</th></tr></thead>
+                <tbody>
+                  <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Boost OEM brake pads</td><td>Discovery</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td>2h ago</td></tr>
+                  <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Hide discontinued filters</td><td>Facets</td><td><span class="pill pp"><span class="pd"></span>Pending</span></td><td>5h ago</td></tr>
+                  <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Winter tyres promotion</td><td>Discovery</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td>Yesterday</td></tr>
+                  <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Pin Duralast battery top</td><td>Discovery</td><td><span class="pill pr2"><span class="pd"></span>Rejected</span></td><td>2d ago</td></tr>
+                  <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Customers also viewed v3</td><td>Recs</td><td><span class="pill ptr"><span class="pd pulse-dot"></span>Training</span></td><td>3d ago</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rc">
+              <div class="panel">
+                <div class="ph"><span class="ptt">Pending approvals</span><span class="plk">View all &#8594;</span></div>
+                <div class="ar"><div class="ai">&#10003;</div><div><div class="an">Boost floor mats &mdash; Q4</div><div class="am">M. Chen &middot; 3h ago</div></div></div>
+                <div class="ar"><div class="ai">&#10003;</div><div><div class="an">Remove legacy facet filter</div><div class="am">T. Park &middot; 6h ago</div></div></div>
+                <div class="ar"><div class="ai">&#10003;</div><div><div class="an">Redirect &ldquo;motor oil&rdquo; query</div><div class="am">S. Patel &middot; Yesterday</div></div></div>
+              </div>
+              <div class="panel">
+                <div class="ph"><span class="ptt">Recent activity</span></div>
+                <div class="acr"><div class="acl"><div class="acp" style="background:#16a34a"></div><div class="acrl"></div></div><div><div class="act"><b>Winter tyres rule</b> approved</div><div class="acm">2h ago &middot; J. Doe</div></div></div>
+                <div class="acr"><div class="acl"><div class="acp" style="background:var(--c1-acc,#FFB800)"></div><div class="acrl"></div></div><div><div class="act"><b>Also Viewed v3</b> started training</div><div class="acm">5h ago &middot; System</div></div></div>
+                <div class="acr"><div class="acl"><div class="acp" style="background:#dc2626"></div><div class="acrl"></div></div><div><div class="act"><b>Duralast battery rule</b> rejected</div><div class="acm">2d ago &middot; R. Kim</div></div></div>
+                <div class="acr"><div class="acl"><div class="acp" style="background:#d97706"></div></div><div><div class="act"><b>Zero-result rate</b> alert triggered</div><div class="acm">2d ago &middot; System</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C1 REC MODELS -->
+  <div class="page" id="c1-models">
+    <div class="shell" id="c1-shell-m">
+      <div class="rail">
+        <div class="rail-logo">M</div>
+        <div class="ri"><span>&#9633;</span><span class="tip">Dashboard</span></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Discovery rules</span></div>
+        <div class="ri"><span>&#9672;</span><span class="tip">Facet management</span></div>
+        <div class="ri on"><span>&#9850;</span><span class="tip">Rec. models</span></div>
+        <div class="ri"><span>&#8635;</span><span class="tip">Rule testing</span></div>
+        <div class="ri"><div class="badge pulse-dot">3</div><span>&#10003;</span><span class="tip">Approvals</span></div>
+        <div class="rail-sep"></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Settings</span></div>
+        <div class="rail-av">JD</div>
+      </div>
+      <div class="main">
+        <nav class="topbar">
+          <div class="tab on">All models</div>
+          <div class="tab">Training history</div>
+          <div class="tab">Performance</div>
+          <div class="tabs-r">
+            <div class="srch"><span class="srch-ic">&#9906;</span><input placeholder="Search models&hellip;"></div>
+            <button class="btn btn-o">Export</button>
+            <button class="btn btn-p">+ New model</button>
+          </div>
+        </nav>
+        <div class="content">
+          <div class="strip">
+            <div class="si"><span class="dot" style="background:#16a34a"></span><b>4</b> models live</div>
+            <div class="si"><span class="dot pulse-dot" style="background:#d97706"></span><b>1</b> training in progress</div>
+            <div class="si">Avg. click-through: <b>11.2%</b></div>
+            <div class="si">Last sync: <b>4 min ago</b></div>
+          </div>
+          <div class="panel">
+            <div class="ph"><span class="ptt">Recommendation models</span><span style="font-size:11.5px;color:#b4b4ba">5 models total</span></div>
+            <table>
+              <thead><tr><th>Model name</th><th>Type</th><th>Status</th><th>Click-through</th><th>Revenue lift</th><th>Last trained</th><th></th></tr></thead>
+              <tbody>
+                <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Also Viewed &mdash; v3</td><td style="font-size:12px;color:#52525b">Collaborative filter</td><td><span class="pill ptr"><span class="pd pulse-dot"></span>Training</span></td><td>&mdash;</td><td>&mdash;</td><td style="color:#b4b4ba;font-size:12px">In progress</td><td style="color:#b4b4ba;cursor:pointer">&#8943;</td></tr>
+                <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Customers also bought &mdash; v5</td><td style="font-size:12px;color:#52525b">Collaborative filter</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td><b>14.2%</b></td><td style="color:#16a34a">+6.1%</td><td style="color:#52525b;font-size:12px">3 days ago</td><td style="color:#b4b4ba;cursor:pointer">&#8943;</td></tr>
+                <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Trending now</td><td style="font-size:12px;color:#52525b">Popularity-based</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td><b>10.8%</b></td><td style="color:#16a34a">+3.4%</td><td style="color:#52525b;font-size:12px">5 days ago</td><td style="color:#b4b4ba;cursor:pointer">&#8943;</td></tr>
+                <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Recently viewed</td><td style="font-size:12px;color:#52525b">Session-based</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td><b>9.3%</b></td><td style="color:#16a34a">+1.8%</td><td style="color:#52525b;font-size:12px">1 week ago</td><td style="color:#b4b4ba;cursor:pointer">&#8943;</td></tr>
+                <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Similar items &mdash; seasonal</td><td style="font-size:12px;color:#52525b">Content-based</td><td><span class="pill pp"><span class="pd"></span>Paused</span></td><td><b>8.9%</b></td><td style="color:#b4b4ba">+0.2%</td><td style="color:#52525b;font-size:12px">2 weeks ago</td><td style="color:#b4b4ba;cursor:pointer">&#8943;</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C1 RULE TESTING -->
+  <div class="page" id="c1-eval">
+    <div class="shell" id="c1-shell-e">
+      <div class="rail">
+        <div class="rail-logo">M</div>
+        <div class="ri"><span>&#9633;</span><span class="tip">Dashboard</span></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Discovery rules</span></div>
+        <div class="ri"><span>&#9672;</span><span class="tip">Facet management</span></div>
+        <div class="ri"><span>&#9850;</span><span class="tip">Rec. models</span></div>
+        <div class="ri on"><span>&#8635;</span><span class="tip">Rule testing</span></div>
+        <div class="ri"><div class="badge pulse-dot">3</div><span>&#10003;</span><span class="tip">Approvals</span></div>
+        <div class="rail-sep"></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Settings</span></div>
+        <div class="rail-av">JD</div>
+      </div>
+      <div class="main">
+        <nav class="topbar">
+          <div class="tab on">Rule testing</div>
+          <div class="tab">Saved simulations</div>
+          <div class="tabs-r">
+            <button class="btn btn-o">+ Add environment</button>
+            <button class="btn btn-p">Save simulation</button>
+          </div>
+        </nav>
+        <div style="display:flex;height:calc(100% - 46px);overflow:hidden">
+          <div class="eval-config">
+            <div class="e-config-section"><div class="e-config-lbl">Query</div><input style="width:100%;padding:6px 8px;border:0.5px solid rgba(0,0,0,.13);border-radius:6px;font-size:12px;background:#f5f5f7;color:#18181b;font-family:'Inter',sans-serif;outline:none" value="brake pads"></div>
+            <div class="e-config-section"><div class="e-config-lbl">Environment</div><select class="e-config-select"><option>O'Reilly &mdash; Production</option><option>O'Reilly &mdash; Staging</option></select></div>
+            <div class="e-config-section"><div class="e-config-lbl">Target group</div><select class="e-config-select"><option>All customers</option><option>Returning customers</option><option>Pro members</option></select></div>
+            <div class="e-config-section"><div class="e-config-lbl">Active rules</div><div style="font-size:12px;color:#52525b;display:flex;flex-direction:column;gap:5px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked> Boost OEM brands</label><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked> Pin top seller</label><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox"> Seasonal promotion</label></div></div>
+            <div class="e-config-section"><div class="e-config-lbl">Metrics</div><div class="e-metrics"><div class="e-metric-row"><span class="e-metric-lbl">CTR (baseline)</span><span class="e-metric-val">3.2%</span></div><div class="e-metric-row"><span class="e-metric-lbl">CTR (with rules)</span><span class="e-metric-val" style="color:#16a34a">3.8%</span></div><div class="e-metric-row"><span class="e-metric-lbl">Zero results</span><span class="e-metric-val">0.4%</span></div><div class="e-metric-row"><span class="e-metric-lbl">Avg position</span><span class="e-metric-val">2.1</span></div></div></div>
+          </div>
+          <div class="eval-results">
+            <div style="padding:12px 16px;border-bottom:0.5px solid rgba(0,0,0,.07)"><input style="width:100%;padding:7px 12px;border:0.5px solid rgba(0,0,0,.13);border-radius:7px;font-size:13px;background:#f5f5f7;outline:none;color:#18181b;font-family:'Inter',sans-serif" value="brake pads" placeholder="Enter test query&hellip;"></div>
+            <div style="padding:10px 16px;border-bottom:0.5px solid rgba(0,0,0,.07);font-size:12px;color:#8a8a91;display:flex;align-items:center;gap:8px"><span><b style="color:#18181b">87</b> results</span><span>&middot;</span><span>Showing with active rules applied</span></div>
+            <div class="eval-grid">
+              <div class="prod-card" onclick="showToast('Product: Bosch QuietCast')"><div class="prod-img">&#128297;</div><div class="prod-name">Bosch QuietCast Premium <span class="prod-rank">#1 &#8593;</span></div><div class="prod-meta">$42.99 &middot; OEM fit</div></div>
+              <div class="prod-card" onclick="showToast('Product: Duralast Gold')"><div class="prod-img">&#128296;</div><div class="prod-name">Duralast Gold Ceramic</div><div class="prod-meta">$38.49 &middot; Best seller</div></div>
+              <div class="prod-card" onclick="showToast('Product: ACDelco')"><div class="prod-img">&#9881;</div><div class="prod-name">ACDelco Professional</div><div class="prod-meta">$34.99 &middot; OEM grade</div></div>
+              <div class="prod-card" onclick="showToast('Product: Wagner ThermoQuiet')"><div class="prod-img">&#128760;</div><div class="prod-name">Wagner ThermoQuiet</div><div class="prod-meta">$29.99 &middot; Low dust</div></div>
+              <div class="prod-card" onclick="showToast('Product: Raybestos')"><div class="prod-img">&#128297;</div><div class="prod-name">Raybestos Element3</div><div class="prod-meta">$27.49 &middot; Semi-metallic</div></div>
+              <div class="prod-card" onclick="showToast('Product: EBC Greenstuff')"><div class="prod-img">&#128296;</div><div class="prod-name">EBC Brakes Greenstuff</div><div class="prod-meta">$45.00 &middot; Sport</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C1 APPROVALS -->
+  <div class="page" id="c1-approval">
+    <div class="shell" id="c1-shell-a">
+      <div class="rail">
+        <div class="rail-logo">M</div>
+        <div class="ri"><span>&#9633;</span><span class="tip">Dashboard</span></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Discovery rules</span></div>
+        <div class="ri"><span>&#9672;</span><span class="tip">Facet management</span></div>
+        <div class="ri"><span>&#9850;</span><span class="tip">Rec. models</span></div>
+        <div class="ri"><span>&#8635;</span><span class="tip">Rule testing</span></div>
+        <div class="ri on"><div class="badge badge-anim">3</div><span>&#10003;</span><span class="tip">Approvals</span></div>
+        <div class="rail-sep"></div>
+        <div class="ri"><span>&#9881;</span><span class="tip">Settings</span></div>
+        <div class="rail-av">JD</div>
+      </div>
+      <div class="main">
+        <nav class="topbar">
+          <div class="tab on">Pending <span class="tbadge">3</span></div>
+          <div class="tab">Approved</div>
+          <div class="tab">Rejected</div>
+          <div class="tabs-r"><button class="btn btn-o">Filter</button></div>
+        </nav>
+        <div class="approval-wrap">
+          <div class="approval-list">
+            <div style="padding:12px 16px;border-bottom:0.5px solid rgba(0,0,0,.07);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b4b4ba">Pending review</div>
+            <div class="aq-item on" onclick="selectAq(this,'Boost floor mats &mdash; Q4')"><div class="aq-title">Boost floor mats &mdash; Q4</div><div class="aq-meta">Discovery rule &middot; M. Chen &middot; 3h ago</div><span class="aq-stat" style="background:#fef9c3;color:#92400e">Pending</span></div>
+            <div class="aq-item" onclick="selectAq(this,'Remove legacy facet filter')"><div class="aq-title">Remove legacy facet filter</div><div class="aq-meta">Facet config &middot; T. Park &middot; 6h ago</div><span class="aq-stat" style="background:#fef9c3;color:#92400e">Pending</span></div>
+            <div class="aq-item" onclick="selectAq(this,'Redirect &ldquo;motor oil&rdquo; query')"><div class="aq-title">Redirect &ldquo;motor oil&rdquo; query</div><div class="aq-meta">Redirect rule &middot; S. Patel &middot; Yesterday</div><span class="aq-stat" style="background:#fef9c3;color:#92400e">Pending</span></div>
+          </div>
+          <div class="approval-detail">
+            <div style="margin-bottom:16px"><div style="font-size:16px;font-weight:600;color:#18181b;margin-bottom:4px">Boost floor mats &mdash; Q4</div><div style="font-size:12px;color:#8a8a91">Discovery rule &middot; Requested by M. Chen &middot; 3 hours ago &middot; O&rsquo;Reilly Auto Parts</div></div>
+            <div class="diff-wrap">
+              <div class="diff-col"><div class="diff-lbl">Before change</div><div class="diff-box"><div class="diff-line rem"><span class="diff-sym">&minus;</span>boost: floor_mats &rarr; 0</div><div class="diff-line">&nbsp;&nbsp;category: accessories</div><div class="diff-line">&nbsp;&nbsp;season: all_year</div></div></div>
+              <div class="diff-col"><div class="diff-lbl">After change</div><div class="diff-box"><div class="diff-line add"><span class="diff-sym">+</span>boost: floor_mats &rarr; 85</div><div class="diff-line">&nbsp;&nbsp;category: accessories</div><div class="diff-line add"><span class="diff-sym">+</span>season: q4_promotion</div></div></div>
+            </div>
+            <div style="margin-top:16px;padding:12px 14px;background:rgba(0,0,0,.02);border-radius:8px;border:0.5px solid rgba(0,0,0,.06)"><div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b4b4ba;margin-bottom:6px">Requester note</div><div style="font-size:12.5px;color:#52525b;line-height:1.6">&ldquo;Q4 floor mats campaign &mdash; boosting to drive seasonal revenue. Expected +12% conversion on category page.&rdquo;</div></div>
+            <div class="action-bar">
+              <button class="btn-approve" onclick="handleApproval('approve')">Approve</button>
+              <button class="btn-reject" onclick="handleApproval('reject')">Reject</button>
+              <button class="btn-back">Go back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C2 CONCEPT -->
+<div class="concept" id="c2">
+
+  <!-- C2 DASHBOARD -->
+  <div class="page active" id="c2-dash">
+    <div class="shell"><div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>
+      <div class="sidebar">
+        <div class="sb-logo"><div class="sb-logo-mark">M</div><div class="sb-logo-txt">MXP</div></div>
+        <div class="sb-section">Merchandising</div>
+        <div class="sb-item on"><span class="sb-icon">&#9633;</span> Dashboard</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Discovery rules</div>
+        <div class="sb-item"><span class="sb-icon">&#9672;</span> Facet management</div>
+        <div class="sb-section">Personalisation</div>
+        <div class="sb-item"><span class="sb-icon">&#9850;</span> Rec. models</div>
+        <div class="sb-item"><span class="sb-icon">&#8635;</span> Rule testing</div>
+        <div class="sb-item"><span class="sb-icon">&#10003;</span> Approvals <span class="sb-badge">3</span></div>
+        <div class="sb-section">System</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Settings</div>
+        <div class="sb-av"><div class="av-circle">JD</div><div><div class="av-name">Jane Doe</div><div class="av-role">Merchandiser</div></div></div>
+      </div>
+      <div class="main">
+        <div class="topbar"><div class="g2-ttl">Dashboard</div><div class="g2-sub">O&rsquo;Reilly Auto Parts</div><div class="g2-r"><button class="g2-btn g2-btn-o">Alerts</button><button class="g2-btn g2-btn-p">+ New rule</button></div></div>
+        <div class="content">
+          <div class="status-strip">
+            <div class="status-item"><span style="width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0;animation:pulse 2s ease-in-out infinite"></span><b>Operational</b> &middot; search</div>
+            <div class="status-item"><span style="width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0"></span><b>4 of 4</b> models live</div>
+            <div class="status-item"><span style="width:7px;height:7px;border-radius:50%;background:#d97706;flex-shrink:0;animation:pulse 2s ease-in-out infinite"></span><b>1</b> model training</div>
+            <div class="status-item">Synced <b>4 min ago</b> &middot; 2.4M products</div>
+          </div>
+          <div class="kpi-row">
+            <div class="g-kpi hero-kpi"><div class="g-kpi-lbl">Active rules</div><div class="g-kpi-val">142</div><div class="g-kpi-ft">&#8593; 8 this week &middot; 12 pending review</div></div>
+            <div class="g-kpi"><div class="g-kpi-lbl">Search conversion</div><div class="g-kpi-val">3.8%</div><div class="g-kpi-ft" style="color:#16a34a">&#8593; 0.3pp vs last week</div></div>
+            <div class="g-kpi"><div class="g-kpi-lbl">Zero-result rate</div><div class="g-kpi-val">1.2%</div><div class="g-kpi-ft" style="color:#dc2626">&#8593; 0.1pp &mdash; needs review</div></div>
+            <div class="g-kpi"><div class="g-kpi-lbl">Rec. click-through</div><div class="g-kpi-val">12.4%</div><div class="g-kpi-ft" style="color:#16a34a">&#8593; 1.1pp this week</div></div>
+          </div>
+          <div class="g-row">
+            <div class="glass-card">
+              <div class="glass-header"><span class="g-ptt">Recent rules</span><span class="g-plk">View all &#8594;</span></div>
+              <table><thead><tr><th>Rule</th><th>Section</th><th>Status</th><th>Modified</th></tr></thead><tbody>
+                <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Boost OEM brake pads</td><td>Discovery</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td>2h ago</td></tr>
+                <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Hide discontinued filters</td><td>Facets</td><td><span class="pill pp"><span class="pd"></span>Pending</span></td><td>5h ago</td></tr>
+                <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Winter tyres promotion</td><td>Discovery</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td>Yesterday</td></tr>
+                <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Pin Duralast battery top</td><td>Discovery</td><td><span class="pill pr2"><span class="pd"></span>Rejected</span></td><td>2d ago</td></tr>
+                <tr onclick="showToast('Opening rule detail\u2026')"><td class="rn">Customers also viewed v3</td><td>Recs</td><td><span class="pill ptr"><span class="pd pulse-dot"></span>Training</span></td><td>3d ago</td></tr>
+              </tbody></table>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="glass-card">
+                <div class="glass-header"><span class="g-ptt">Pending approvals</span><span class="g-plk">View all &#8594;</span></div>
+                <div class="ar-item"><div class="ar-icon">&#10003;</div><div><div class="ar-name">Boost floor mats &mdash; Q4</div><div class="ar-meta">M. Chen &middot; 3h ago</div></div></div>
+                <div class="ar-item"><div class="ar-icon">&#10003;</div><div><div class="ar-name">Remove legacy facet</div><div class="ar-meta">T. Park &middot; 6h ago</div></div></div>
+                <div class="ar-item"><div class="ar-icon">&#10003;</div><div><div class="ar-name">Redirect &ldquo;motor oil&rdquo;</div><div class="ar-meta">S. Patel &middot; Yesterday</div></div></div>
+              </div>
+              <div class="glass-card">
+                <div class="glass-header"><span class="g-ptt">Recent activity</span></div>
+                <div class="act-item"><div class="ac-dot-wrap"><div class="ac-dot" style="background:#16a34a"></div><div class="ac-line"></div></div><div><div class="ac-txt"><b>Winter tyres rule</b> approved</div><div class="ac-meta">2h ago &middot; J. Doe</div></div></div>
+                <div class="act-item"><div class="ac-dot-wrap"><div class="ac-dot" style="background:#FFB800"></div><div class="ac-line"></div></div><div><div class="ac-txt"><b>Also Viewed v3</b> started training</div><div class="ac-meta">5h ago &middot; System</div></div></div>
+                <div class="act-item"><div class="ac-dot-wrap"><div class="ac-dot" style="background:#dc2626"></div></div><div><div class="ac-txt"><b>Duralast battery</b> rejected</div><div class="ac-meta">2d ago &middot; R. Kim</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 REC MODELS -->
+  <div class="page" id="c2-models">
+    <div class="shell"><div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>
+      <div class="sidebar">
+        <div class="sb-logo"><div class="sb-logo-mark">M</div><div class="sb-logo-txt">MXP</div></div>
+        <div class="sb-section">Merchandising</div>
+        <div class="sb-item"><span class="sb-icon">&#9633;</span> Dashboard</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Discovery rules</div>
+        <div class="sb-item"><span class="sb-icon">&#9672;</span> Facet management</div>
+        <div class="sb-section">Personalisation</div>
+        <div class="sb-item on"><span class="sb-icon">&#9850;</span> Rec. models</div>
+        <div class="sb-item"><span class="sb-icon">&#8635;</span> Rule testing</div>
+        <div class="sb-item"><span class="sb-icon">&#10003;</span> Approvals <span class="sb-badge">3</span></div>
+        <div class="sb-section">System</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Settings</div>
+        <div class="sb-av"><div class="av-circle">JD</div><div><div class="av-name">Jane Doe</div><div class="av-role">Merchandiser</div></div></div>
+      </div>
+      <div class="main">
+        <div class="topbar"><div class="g2-ttl">Recommendation models</div><div class="g2-r"><button class="g2-btn g2-btn-o">Export</button><button class="g2-btn g2-btn-p">+ New model</button></div></div>
+        <div class="content">
+          <div class="status-strip">
+            <div class="status-item"><span style="width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0"></span><b>4</b> models live</div>
+            <div class="status-item"><span style="width:7px;height:7px;border-radius:50%;background:#d97706;flex-shrink:0;animation:pulse 2s ease-in-out infinite"></span><b>1</b> training</div>
+            <div class="status-item">Avg. CTR: <b>11.2%</b></div>
+            <div class="status-item">Last sync: <b>4 min ago</b></div>
+          </div>
+          <div class="glass-card">
+            <div class="glass-header"><span class="g-ptt">All models</span><span style="font-size:11px;color:#A89F94">5 total</span></div>
+            <table><thead><tr><th>Model name</th><th>Type</th><th>Status</th><th>Click-through</th><th>Revenue lift</th><th>Last trained</th><th></th></tr></thead><tbody>
+              <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Also Viewed &mdash; v3</td><td style="font-size:12px;color:#7A6A55">Collaborative filter</td><td><span class="pill ptr"><span class="pd pulse-dot"></span>Training</span></td><td>&mdash;</td><td>&mdash;</td><td style="color:#A89F94;font-size:12px">In progress</td><td style="cursor:pointer;color:#A89F94">&#8943;</td></tr>
+              <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Customers also bought &mdash; v5</td><td style="font-size:12px;color:#7A6A55">Collaborative filter</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td><b>14.2%</b></td><td style="color:#16a34a">+6.1%</td><td style="color:#7A6A55;font-size:12px">3 days ago</td><td style="cursor:pointer;color:#A89F94">&#8943;</td></tr>
+              <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Trending now</td><td style="font-size:12px;color:#7A6A55">Popularity-based</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td><b>10.8%</b></td><td style="color:#16a34a">+3.4%</td><td style="color:#7A6A55;font-size:12px">5 days ago</td><td style="cursor:pointer;color:#A89F94">&#8943;</td></tr>
+              <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Recently viewed</td><td style="font-size:12px;color:#7A6A55">Session-based</td><td><span class="pill pl"><span class="pd"></span>Live</span></td><td><b>9.3%</b></td><td style="color:#16a34a">+1.8%</td><td style="color:#7A6A55;font-size:12px">1 week ago</td><td style="cursor:pointer;color:#A89F94">&#8943;</td></tr>
+              <tr onclick="showToast('Opening model detail\u2026')"><td class="rn">Similar items &mdash; seasonal</td><td style="font-size:12px;color:#7A6A55">Content-based</td><td><span class="pill pp"><span class="pd"></span>Paused</span></td><td><b>8.9%</b></td><td style="color:#A89F94">+0.2%</td><td style="color:#7A6A55;font-size:12px">2 weeks ago</td><td style="cursor:pointer;color:#A89F94">&#8943;</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 RULE TESTING -->
+  <div class="page" id="c2-eval">
+    <div class="shell"><div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>
+      <div class="sidebar">
+        <div class="sb-logo"><div class="sb-logo-mark">M</div><div class="sb-logo-txt">MXP</div></div>
+        <div class="sb-section">Merchandising</div>
+        <div class="sb-item"><span class="sb-icon">&#9633;</span> Dashboard</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Discovery rules</div>
+        <div class="sb-item"><span class="sb-icon">&#9672;</span> Facet management</div>
+        <div class="sb-section">Personalisation</div>
+        <div class="sb-item"><span class="sb-icon">&#9850;</span> Rec. models</div>
+        <div class="sb-item on"><span class="sb-icon">&#8635;</span> Rule testing</div>
+        <div class="sb-item"><span class="sb-icon">&#10003;</span> Approvals <span class="sb-badge">3</span></div>
+        <div class="sb-section">System</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Settings</div>
+        <div class="sb-av"><div class="av-circle">JD</div><div><div class="av-name">Jane Doe</div><div class="av-role">Merchandiser</div></div></div>
+      </div>
+      <div class="main">
+        <div class="topbar"><div class="g2-ttl">Rule testing</div><div class="g2-r"><button class="g2-btn g2-btn-o">+ Add environment</button><button class="g2-btn g2-btn-p">Save simulation</button></div></div>
+        <div style="display:flex;height:calc(100% - 48px);overflow:hidden">
+          <div class="eval-config">
+            <div class="e-config-section"><div class="e-config-lbl">Query</div><input style="width:100%;padding:6px 8px;border:0.5px solid rgba(255,255,255,.5);border-radius:6px;font-size:12px;background:rgba(255,255,255,.35);color:#403F44;font-family:'Inter',sans-serif;outline:none" value="brake pads"></div>
+            <div class="e-config-section"><div class="e-config-lbl">Environment</div><select class="e-config-select"><option>O'Reilly &mdash; Production</option><option>O'Reilly &mdash; Staging</option></select></div>
+            <div class="e-config-section"><div class="e-config-lbl">Target group</div><select class="e-config-select"><option>All customers</option><option>Returning customers</option></select></div>
+            <div class="e-config-section"><div class="e-config-lbl">Active rules</div><div style="font-size:12px;color:#5C5650;display:flex;flex-direction:column;gap:5px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked> Boost OEM brands</label><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked> Pin top seller</label><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox"> Seasonal promotion</label></div></div>
+            <div class="e-config-section"><div class="e-config-lbl">Metrics</div><div class="e-metrics"><div class="e-metric-row"><span class="e-metric-lbl">CTR (baseline)</span><span class="e-metric-val">3.2%</span></div><div class="e-metric-row"><span class="e-metric-lbl">CTR (with rules)</span><span class="e-metric-val" style="color:#16a34a">3.8%</span></div><div class="e-metric-row"><span class="e-metric-lbl">Zero results</span><span class="e-metric-val">0.4%</span></div><div class="e-metric-row"><span class="e-metric-lbl">Avg position</span><span class="e-metric-val">2.1</span></div></div></div>
+          </div>
+          <div class="eval-results">
+            <div style="padding:12px 16px;border-bottom:0.5px solid rgba(255,255,255,.3)"><input style="width:100%;padding:7px 12px;border:0.5px solid rgba(255,255,255,.5);border-radius:8px;font-size:13px;background:rgba(255,255,255,.4);outline:none;color:#403F44;font-family:'Inter',sans-serif;backdrop-filter:blur(8px)" value="brake pads"></div>
+            <div style="padding:10px 16px;border-bottom:0.5px solid rgba(255,255,255,.3);font-size:12px;color:#A89F94;display:flex;align-items:center;gap:8px"><span><b style="color:#403F44">87</b> results</span><span>&middot;</span><span>With active rules applied</span></div>
+            <div class="eval-grid">
+              <div class="prod-card" onclick="showToast('Product: Bosch QuietCast')"><div class="prod-img">&#128297;</div><div class="prod-name">Bosch QuietCast Premium <span class="prod-rank">#1 &#8593;</span></div><div class="prod-meta">$42.99 &middot; OEM fit</div></div>
+              <div class="prod-card" onclick="showToast('Product: Duralast Gold')"><div class="prod-img">&#128296;</div><div class="prod-name">Duralast Gold Ceramic</div><div class="prod-meta">$38.49 &middot; Best seller</div></div>
+              <div class="prod-card" onclick="showToast('Product: ACDelco')"><div class="prod-img">&#9881;</div><div class="prod-name">ACDelco Professional</div><div class="prod-meta">$34.99 &middot; OEM grade</div></div>
+              <div class="prod-card" onclick="showToast('Product: Wagner')"><div class="prod-img">&#128760;</div><div class="prod-name">Wagner ThermoQuiet</div><div class="prod-meta">$29.99 &middot; Low dust</div></div>
+              <div class="prod-card" onclick="showToast('Product: Raybestos')"><div class="prod-img">&#128297;</div><div class="prod-name">Raybestos Element3</div><div class="prod-meta">$27.49 &middot; Semi-metallic</div></div>
+              <div class="prod-card" onclick="showToast('Product: EBC')"><div class="prod-img">&#128296;</div><div class="prod-name">EBC Brakes Greenstuff</div><div class="prod-meta">$45.00 &middot; Sport</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 APPROVALS -->
+  <div class="page" id="c2-approval">
+    <div class="shell"><div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>
+      <div class="sidebar">
+        <div class="sb-logo"><div class="sb-logo-mark">M</div><div class="sb-logo-txt">MXP</div></div>
+        <div class="sb-section">Merchandising</div>
+        <div class="sb-item"><span class="sb-icon">&#9633;</span> Dashboard</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Discovery rules</div>
+        <div class="sb-item"><span class="sb-icon">&#9672;</span> Facet management</div>
+        <div class="sb-section">Personalisation</div>
+        <div class="sb-item"><span class="sb-icon">&#9850;</span> Rec. models</div>
+        <div class="sb-item"><span class="sb-icon">&#8635;</span> Rule testing</div>
+        <div class="sb-item on"><span class="sb-icon">&#10003;</span> Approvals <span class="sb-badge badge-anim">3</span></div>
+        <div class="sb-section">System</div>
+        <div class="sb-item"><span class="sb-icon">&#9881;</span> Settings</div>
+        <div class="sb-av"><div class="av-circle">JD</div><div><div class="av-name">Jane Doe</div><div class="av-role">Merchandiser</div></div></div>
+      </div>
+      <div class="main">
+        <div class="topbar"><div class="g2-ttl">Approval requests</div><div style="margin-left:8px;background:rgba(255,184,0,.2);color:#7A4E00;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px">3 pending</div><div class="g2-r"><button class="g2-btn g2-btn-o">Filter</button></div></div>
+        <div class="approval-wrap">
+          <div class="approval-list">
+            <div style="padding:10px 16px;border-bottom:0.5px solid rgba(255,255,255,.3);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A89F94">Pending review</div>
+            <div class="aq-item on" onclick="selectAq(this,'Boost floor mats &mdash; Q4')"><div class="aq-title">Boost floor mats &mdash; Q4</div><div class="aq-meta">Discovery rule &middot; M. Chen &middot; 3h ago</div><span class="aq-stat" style="background:rgba(255,184,0,.2);color:#7A4E00">Pending</span></div>
+            <div class="aq-item" onclick="selectAq(this,'Remove legacy facet filter')"><div class="aq-title">Remove legacy facet filter</div><div class="aq-meta">Facet config &middot; T. Park &middot; 6h ago</div><span class="aq-stat" style="background:rgba(255,184,0,.2);color:#7A4E00">Pending</span></div>
+            <div class="aq-item" onclick="selectAq(this,'Redirect &ldquo;motor oil&rdquo; query')"><div class="aq-title">Redirect &ldquo;motor oil&rdquo; query</div><div class="aq-meta">Redirect rule &middot; S. Patel &middot; Yesterday</div><span class="aq-stat" style="background:rgba(255,184,0,.2);color:#7A4E00">Pending</span></div>
+          </div>
+          <div class="approval-detail">
+            <div class="glass-card" style="padding:20px">
+              <div style="margin-bottom:16px"><div style="font-size:16px;font-weight:600;color:#403F44;margin-bottom:4px">Boost floor mats &mdash; Q4</div><div style="font-size:12px;color:#A89F94">Discovery rule &middot; Requested by M. Chen &middot; 3 hours ago &middot; O&rsquo;Reilly Auto Parts</div></div>
+              <div class="diff-wrap">
+                <div class="diff-col"><div class="diff-lbl">Before change</div><div class="diff-box"><div class="diff-line rem"><span class="diff-sym">&minus;</span>boost: floor_mats &rarr; 0</div><div class="diff-line">&nbsp;&nbsp;category: accessories</div><div class="diff-line">&nbsp;&nbsp;season: all_year</div></div></div>
+                <div class="diff-col"><div class="diff-lbl">After change</div><div class="diff-box"><div class="diff-line add"><span class="diff-sym">+</span>boost: floor_mats &rarr; 85</div><div class="diff-line">&nbsp;&nbsp;category: accessories</div><div class="diff-line add"><span class="diff-sym">+</span>season: q4_promotion</div></div></div>
+              </div>
+              <div style="margin-top:14px;padding:12px 14px;background:rgba(255,255,255,.25);border-radius:8px;border:0.5px solid rgba(255,255,255,.4)"><div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A89F94;margin-bottom:6px">Requester note</div><div style="font-size:12.5px;color:#5C5650;line-height:1.6">&ldquo;Q4 floor mats campaign &mdash; boosting to drive seasonal revenue. Expected +12% conversion on category page.&rdquo;</div></div>
+              <div class="action-bar"><button class="btn-approve" onclick="handleApproval('approve')">Approve</button><button class="btn-reject" onclick="handleApproval('reject')">Reject</button><button class="btn-back">Go back</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const palettes={
+  amber:{acc:'#FFB800',tint:'rgba(255,184,0,0.10)',tx:'#7A4E00',logoTx:'#3D2B00'},
+  purple:{acc:'#534AB7',tint:'rgba(83,74,183,0.10)',tx:'#3c3489',logoTx:'#fff'},
+  teal:{acc:'#14B8A6',tint:'rgba(20,184,166,0.10)',tx:'#0C6E63',logoTx:'#fff'}
+};
+let curPal='amber',curSb='white',curConcept='c1',curPage='dash';
+
+function applyPalette(p){
+  const r=document.documentElement.style;
+  r.setProperty('--c1-acc',p.acc);r.setProperty('--c1-ri-bg',p.tint);
+  r.setProperty('--c1-ri-cl',p.tx);r.setProperty('--c1-tab-cl',p.tx);
+  r.setProperty('--c1-logo-tx',p.logoTx);
+}
+function applyShellStyle(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.classList.remove('sb-filled','sb-dark');
+  if(curPal==='amber'){if(curSb==='filled')el.classList.add('sb-filled')}
+  else{el.classList.add('sb-dark');}
+}
+function applySidebarStyle(){['c1-shell','c1-shell-m','c1-shell-e','c1-shell-a'].forEach(applyShellStyle)}
+function setPalette(name){
+  curPal=name;applyPalette(palettes[name]);applySidebarStyle();
+  document.querySelectorAll('[id^="pal-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pal-'+name).classList.add('active');
+}
+function setSidebar(mode){
+  curSb=mode;applySidebarStyle();
+  document.querySelectorAll('[id^="sb-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sb-'+mode).classList.add('active');
+}
+function switchConcept(id){
+  curConcept=id;
+  document.querySelectorAll('.concept').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('[id^="sw-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sw-'+id).classList.add('active');
+  document.getElementById('c1-pal-controls').style.display=id==='c1'?'flex':'none';
+  setPage(curPage);
+}
+function setPage(page){
+  curPage=page;
+  const pages=['dash','models','eval','approval'];
+  document.querySelectorAll('.pg-btn').forEach((b,i)=>b.classList.toggle('active',pages[i]===page));
+  ['c1','c2'].forEach(c=>{
+    document.querySelectorAll('#'+c+' .page').forEach(p=>p.classList.remove('active'));
+    const el=document.getElementById(c+'-'+page);
+    if(el)el.classList.add('active');
+  });
+}
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.style.display='none'},2200);
+}
+function handleApproval(action){
+  showToast(action==='approve'?'\u2713 Rule approved and queued for deployment':'\u2717 Rule rejected \u2014 requester notified');
+}
+function selectAq(el,name){
+  el.closest('.approval-list').querySelectorAll('.aq-item').forEach(i=>i.classList.remove('on'));
+  el.classList.add('on');
+  showToast('Viewing: '+name.replace(/&mdash;/g,'\u2014').replace(/&ldquo;/g,'\u201C').replace(/&rdquo;/g,'\u201D'));
+}
+applyPalette(palettes.amber);
+</script>
+</body>
+</html>
